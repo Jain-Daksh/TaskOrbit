@@ -1,2 +1,9 @@
 node_modules
-modules
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+npm-debug.log
+logs
+coverage
