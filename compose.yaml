@@ -50,6 +50,18 @@ services:
   #     interval: 5s
   #     timeout: 5s
   #     retries: 10
+  frontend:
+    image: taskorbit-frontend
+    build: ./frontend
+    container_name: taskorbit-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
 
 networks:
   global-network:
@@ -58,3 +70,4 @@ networks:
 
 volumes:
   postgres_data:
+
