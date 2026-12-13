@@ -1,0 +1,73 @@
+services:
+  backend:
+    image: taskorbit/backend
+    build: ./backend
+    container_name: taskorbit-backend
+
+    ports:
+      - "5000:6000"
+
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:password@global-postgres:5432/taskorbit}
+
+    networks:
+      - default
+      - global-network
+
+    restart: unless-stopped
+
+    # If using local PostgreSQL instead:
+    #
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
+
+  # =====================================
+  # LOCAL POSTGRESQL FALLBACK
+  # Uncomment if global PostgreSQL is unavailable
+  # =====================================
+
+  # db:
+  #   image: postgres:17-alpine
+  #   container_name: taskorbit-postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: taskorbit
+  #   ports:
+  #     - "5433:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - default
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U postgres -d taskorbit"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 10
+  frontend:
+    image: taskorbit-frontend
+    build: ./frontend
+    container_name: taskorbit-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+
+networks:
+  global-network:
+    external: true
+    name: global-network
+
+volumes:
+  postgres_data:
+
