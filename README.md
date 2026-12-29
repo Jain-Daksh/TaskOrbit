@@ -59,7 +59,6 @@ This project focuses on **clean backend architecture, secure authentication, and
 
 The backend follows a **Controller → Service → Database** architecture.
 
-
 Route
 ↓
 Controller
@@ -70,8 +69,8 @@ Prisma ORM
 ↓
 PostgreSQL Database
 
-
 This separation ensures:
+
 - maintainability
 - scalability
 - testability
@@ -81,20 +80,24 @@ This separation ensures:
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - React / Next.js
 - TypeScript
 - Modern UI components
 
 ### Backend
+
 - Node.js
 - Express.js
 - Prisma ORM
 - JWT Authentication
 
 ### Database
+
 - PostgreSQL
 
 ### Deployment
+
 - Frontend: Vercel
 - Backend: Render
 - Database: Neon PostgreSQL
@@ -102,7 +105,6 @@ This separation ensures:
 ---
 
 ## 📂 Project Structure
-
 
 src
 ├── controllers
@@ -112,7 +114,6 @@ src
 ├── utils
 ├── prisma
 └── config
-
 
 This structure keeps business logic separate from request handling.
 
